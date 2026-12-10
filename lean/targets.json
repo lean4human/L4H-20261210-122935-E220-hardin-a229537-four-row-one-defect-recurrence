@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122935-E220-hardin-a229537-four-row-one-defect-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, consider $4\\times n$ arrays with entries in $\\{0,1,2\\}$. Use row indices $i=0,1,2,3$ and column indices $j=0,\\ldots,n-1$. Join $(i,j)$ to $(i,j+1)$, $(i,j)$ to $(i+1,j+1)$, and $(i+1,j)$ to $(i,j+1)$ whenever both sites lie in the array. Count each bond once. A bond is a defect if its endpoints have the same colour.\n\nLet $a(n)$ count arrays with exactly one defect that obey the following colour rule. When reading rows from top to bottom and each row from left to right, every occurrence of a colour $c$ must be preceded by an occurrence of each colour smaller than $c$.\n\nDoes the following recurrence hold for every integer $n\\ge 15$?\n\n$$\n\\begin{aligned}\na(n)={}&6a(n-1)+23a(n-2)-102a(n-3)\\\\\n &-288a(n-4)+250a(n-5)+787a(n-6)\\\\\n &-238a(n-7)-741a(n-8)+124a(n-9)\\\\\n &+196a(n-10)-16a(n-11)-16a(n-12).\n\\end{aligned}\n$$",
+          "title": "Hardin’s A229537 recurrence for four-row colourings with one defect",
+          "value": "The formula computes the number of normalized single-defect colourings of the four-row strip at every length from 15 onward using the previous twelve counts."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，考虑元素取自 $\\{0,1,2\\}$ 的 $4\\times n$ 数组。行下标为 $i=0,1,2,3$，列下标为 $j=0,\\ldots,n-1$。只要两个端点都在数组内，就连接 $(i,j)$ 与 $(i,j+1)$、$(i,j)$ 与 $(i+1,j+1)$，以及 $(i+1,j)$ 与 $(i,j+1)$。每条边只计一次，两个端点同色的边称为缺陷。\n\n设 $a(n)$ 为恰有一个缺陷且满足以下颜色规则的数组数。按从上到下逐行、每行从左到右的顺序读数组时，每次读到颜色 $c$ 之前，每种小于 $c$ 的颜色都已出现过。\n\n下列递推对每个整数 $n\\ge 15$ 都成立吗？\n\n$$\n\\begin{aligned}\na(n)={}&6a(n-1)+23a(n-2)-102a(n-3)\\\\\n &-288a(n-4)+250a(n-5)+787a(n-6)\\\\\n &-238a(n-7)-741a(n-8)+124a(n-9)\\\\\n &+196a(n-10)-16a(n-11)-16a(n-12).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 A229537 四行单缺陷三着色递推",
+          "value": "对每个 $n\\ge15$，这条递推式用前 12 项求出长度为 $n$ 的四行条带上恰有一个缺陷的规范着色数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229537, FORMULA (%F), the “Empirical” recurrence for n > 14. The arrays and colour normalization are in NAME (%N), and the index starts at 1 in OFFSET (%O).",
+        "path": "README.md",
+        "prior_credit": "OEIS A229537 credits R. H. Hardin and labels the recurrence empirical. The TrureTuring project supplies a complete Lean proof in the cited result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "06b7a60ff0bc7ab3a169b4263defde9483e59239",
+        "sha256": "4b72e1b91830897602ef79e88715d390612d988a3c0148b4487bf541d712f69c"
+      },
+      "state": "preparing",
+      "target_digest": "ab1f2c18ba4a094c0f616e2cc77d284dd900e340ae27205a97c6448e29aa04f8"
+    }
+  }
 }
