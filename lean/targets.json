@@ -24,6 +24,30 @@
           "value": "对每个 $n\\ge15$，这条递推式用前 12 项求出长度为 $n$ 的四行条带上恰有一个缺陷的规范着色数。"
         }
       },
+      "review": {
+        "boundary_cases": "There are no bonds at width one. At the first recurrence instance of width fifteen, the smallest included lagged width is three.",
+        "correspondence": {
+          "conclusion": "The natural count, interpreted over the integers, equals the full signed combination of the twelve preceding counts at every permitted width.",
+          "correspondence": "Each cross-column pair occurs once. The same original row-major ordering is used on both counts, and t plus fifteen gives exactly the indices in the source.",
+          "definitions": "The finite function space represents the open four-row strip. Adjacent columns carry the three bond types, and the lifted site order implements the stated colour normalization.",
+          "hypotheses": "Arrays take labels zero through two, have exactly one monochromatic specified bond and obey the row-major introduction rule. The recurrence begins at width fifteen.",
+          "reviewer": "site-review-I1ZLULYw027fRUvEtMUVdrkLCePXGTmKG-QsSX_6teU",
+          "scope": "This target covers the empirical recurrence for A229537. A229536 and A229640 are related source entries with separate array dimensions or budgets.",
+          "source_statement": "A229537 NAME and OFFSET define the canonical count. Its sole empirical FORMULA gives the twelve signed lags at every width strictly greater than fourteen."
+        },
+        "dependencies": "The frozen definitions use finite enumeration, row-major ranking and adjacent-column recursion. The cited upstream theorem has the matching literal count and all-index recurrence.",
+        "domains": "Fin 4 × Fin n is the ordered site set and Fin 3 the colour set. The recurrence quantifies over natural shifts and evaluates its equality in the integers.",
+        "evidence": {
+          "audit_sha256": "fe3d5e7d6101f0d968bac9aa568e20cae1d0d8bed6c165f4e62cfba60f057d87",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c355904ec85eec30a8f49dab23708eb62539ffe0316583f8d77098e013844d5"
+        },
+        "nonvacuity": "The OEIS entry gives admissible arrays at width four and lists positive counts at widths used by the first recurrence instance.",
+        "preparer": "site-publication-06b7a60ff0bc7ab3a169b4263defde9483e59239",
+        "reviewer": "site-review-I1ZLULYw027fRUvEtMUVdrkLCePXGTmKG-QsSX_6teU",
+        "source_sha256": "4b72e1b91830897602ef79e88715d390612d988a3c0148b4487bf541d712f69c",
+        "target_digest": "ab1f2c18ba4a094c0f616e2cc77d284dd900e340ae27205a97c6448e29aa04f8"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "06b7a60ff0bc7ab3a169b4263defde9483e59239",
         "sha256": "4b72e1b91830897602ef79e88715d390612d988a3c0148b4487bf541d712f69c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab1f2c18ba4a094c0f616e2cc77d284dd900e340ae27205a97c6448e29aa04f8"
     }
   }
