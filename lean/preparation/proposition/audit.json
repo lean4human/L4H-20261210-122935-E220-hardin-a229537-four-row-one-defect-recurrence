@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean also defines the count at zero width. At the first recurrence index, the smallest width actually used is three.",
+      "clause": "array-domain",
+      "conclusion": "The cardinality is taken over the entire function space after applying the bond and canonical predicates.",
+      "definitions": "The array domain has four rows and n columns. The codomain Fin 3 has exactly the permitted labels zero, one and two.",
+      "dependencies": "The count uses finite function enumeration over Fin 4 × Fin n and filters without a choice of representative outside the definition.",
+      "hypotheses": "The width is positive at every recurrence index, and each array entry is a member of the three-element alphabet.",
+      "nonvacuity": "At every relevant width the array domain admits functions, and the source includes explicit qualifying four-column arrays.",
+      "quantifiers": "The count is specified at each positive integer width, and the recurrence quantifies over every width from fifteen onward.",
+      "scope_and_credit": "This domain is the four-row entry A229537 credited to R. H. Hardin. The count definition serves this exact entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the top and bottom Fin 4 excludes the missing neighbours, and at width one there is no adjacent-column pair.",
+      "clause": "open-bonds",
+      "conclusion": "The filtered row pairs enumerate exactly the three listed bond types and orient each undirected bond once.",
+      "definitions": "Row difference zero gives a horizontal bond. Differences one in either direction give the two crossed bonds.",
+      "dependencies": "The row-pair filter supplies the between-column set. List.ofFn and the tail recursion supply adjacent-column order.",
+      "hypotheses": "The endpoints must lie in the strip. The sweep uses an empty within-column set and never connects last column to first.",
+      "nonvacuity": "For any two adjacent columns there are four equal-row pairs and six neighbouring-row pairs, giving ten candidate bonds.",
+      "quantifiers": "For each pair of successive columns, every admissible ordered pair of endpoint rows contributes one bond.",
+      "scope_and_credit": "The horizontal, diagonal and antidiagonal bonds come from Hardin’s NAME field and the source’s open array geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one column the budget cannot be met because there are no eligible bonds. The source data start with zero.",
+      "clause": "one-defect",
+      "conclusion": "The count includes an array precisely when the sum of monochromatic bond contributions equals the specified budget and the colour rule holds.",
+      "definitions": "A bond contributes one precisely when the two selected endpoint colours are equal, via the filtered Finset cardinality.",
+      "dependencies": "The recursion adds bondDefects-type counts on consecutive columns, using the endpoint pair set fixed by the open-bond clause.",
+      "hypotheses": "The required budget is exactly one. All eligible arrays must additionally satisfy the row-major colour rule.",
+      "nonvacuity": "The source gives one-defect examples at width four and lists a positive count at the first recurrence width fifteen.",
+      "quantifiers": "For each candidate array the equality to one is checked on the total across all adjacent-column pairs.",
+      "scope_and_credit": "This is the exactly-one-mistake condition of A229537. The two-mistake extension has its own entry A229640.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Colour zero has no lower-colour requirement. Unused colours are permitted whenever the first-appearance conditions hold.",
+      "clause": "row-major-order",
+      "conclusion": "The canonical predicate matches introduction in row-major zero-to-two order, independent of the column sweep used for bonds.",
+      "definitions": "The order is lifted from finProdFinEquiv, which ranks original coordinates by row times width plus column.",
+      "dependencies": "The lifted order determines the site comparison. The defect count uses a separate column list and preserves original site coordinates.",
+      "hypotheses": "Only the three allowed colours may occur, with the first appearance of any colour following the appearances of all smaller ones.",
+      "nonvacuity": "The all-zero array satisfies the order rule alone, and the source width-four examples demonstrate compatibility with the defect budget.",
+      "quantifiers": "For each site and each colour strictly smaller than its value, a strictly earlier site of that smaller colour is required.",
+      "scope_and_credit": "The normalization is part of Hardin’s NAME field. TrureTuring’s count and the frozen count both use the same lifted order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The instance t equal to zero gives n equal to fifteen and smallest lagged width three. No equality for a smaller n is required.",
+      "clause": "recurrence",
+      "conclusion": "The signed coefficients agree in order for lags one through twelve, and the frozen obligation asserts the displayed equality.",
+      "definitions": "Every occurrence of a refers to the same canonical count at the indicated width, with arithmetic of the equality over the integers.",
+      "dependencies": "The frozen proposition uses the literal array count. The fixed upstream result proves the same shifted equality for all natural t.",
+      "hypotheses": "The only index restriction on the recurrence is the starting width fifteen. The preceding terms refer to valid positive widths.",
+      "nonvacuity": "The range contains every width from fifteen onward, and the empirical source data include a positive value at its first index.",
+      "quantifiers": "Every integer n strictly greater than fourteen is represented uniquely by t plus fifteen for a natural t.",
+      "scope_and_credit": "The FORMULA is the empirical assertion credited to R. H. Hardin. The positive formal proof is credited separately to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest index the previous counts are all defined, and each negative contribution retains its integer sign.",
+      "clause": "integers",
+      "conclusion": "The equality compares integer values of the count and its signed combination of the twelve previous counts.",
+      "definitions": "The natural cardinalities are cast to the integer ring. The left-hand type annotation determines the arithmetic on the right.",
+      "dependencies": "Integer arithmetic in the equality is determined by the explicit Lean cast and the inferred arithmetic and coercion types.",
+      "hypotheses": "The source formula includes subtraction, and integer evaluation preserves all signed terms at their displayed indices.",
+      "nonvacuity": "The signed coefficients include both positive and negative values, so the specified ring records substantive arithmetic in every instance.",
+      "quantifiers": "For every permitted recurrence index the same integer interpretation is applied to the count on each side.",
+      "scope_and_credit": "Integer evaluation is the reading of Hardin’s signed FORMULA and the frozen assumptions. The fixed Lean theorem uses that same ring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c355904ec85eec30a8f49dab23708eb62539ffe0316583f8d77098e013844d5",
+  "repository": "lean4human/L4H-20261210-122935-E220-hardin-a229537-four-row-one-defect-recurrence",
+  "reviewer_operation": "site-review-I1ZLULYw027fRUvEtMUVdrkLCePXGTmKG-QsSX_6teU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A229537 contains one empirical FORMULA. Its NAME specifies the four-row array, alphabet, three bond directions, exact budget and row-major introduction rule. Its OFFSET starts at one. The FORMULA’s twelve signed coefficients and its strict threshold translate to integer arithmetic for all natural shifts of fifteen. The frozen source and target account for these conditions and the complete equality. The other OEIS entries and archived directions are separately located and outside this proposition.",
+  "source_digest": "4b72e1b91830897602ef79e88715d390612d988a3c0148b4487bf541d712f69c",
+  "target_id": "proposition"
+}

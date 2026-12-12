@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, consider $4\\times n$ arrays with entries in $\\{0,1,2\\}$. Use row indices $i=0,1,2,3$ and column indices $j=0,\\ldots,n-1$.",
+      "id": "array-domain",
+      "lean_fragment": "Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join $(i,j)$ to $(i,j+1)$, $(i,j)$ to $(i+1,j+1)$, and $(i+1,j)$ to $(i,j+1)$ whenever both sites lie in the array. Count each bond once.",
+      "id": "open-bonds",
+      "lean_fragment": "def hardin229537Between : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.filter fun e => e.1.val ≤ e.2.val + 1 ∧ e.2.val ≤ e.1.val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bond is a defect if its endpoints have the same colour.\n\nLet $a(n)$ count arrays with exactly one defect that obey the following colour rule.",
+      "id": "one-defect",
+      "lean_fragment": "hardin229537Defects ∅ hardin229537Between (List.ofFn fun j i => A (i, j)) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When reading rows from top to bottom and each row from left to right, every occurrence of a colour $c$ must be preceded by an occurrence of each colour smaller than $c$.",
+      "id": "row-major-order",
+      "lean_fragment": "@hardin229537Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following recurrence hold for every integer $n\\ge 15$?\n\n$$\n\\begin{aligned}\na(n)={}&6a(n-1)+23a(n-2)-102a(n-3)\\\\\n &-288a(n-4)+250a(n-5)+787a(n-6)\\\\\n &-238a(n-7)-741a(n-8)+124a(n-9)\\\\\n &+196a(n-10)-16a(n-11)-16a(n-12).\n\\end{aligned}\n$$",
+      "id": "recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardin229537Count (t + 15) : ℤ) =\n      6 * hardin229537Count (t + 14) + 23 * hardin229537Count (t + 13) -\n      102 * hardin229537Count (t + 12) - 288 * hardin229537Count (t + 11) +\n      250 * hardin229537Count (t + 10) + 787 * hardin229537Count (t + 9) -\n      238 * hardin229537Count (t + 8) - 741 * hardin229537Count (t + 7) +\n      124 * hardin229537Count (t + 6) + 196 * hardin229537Count (t + 5) -\n      16 * hardin229537Count (t + 4) - 16 * hardin229537Count (t + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is evaluated in $\\mathbb{Z}$.",
+      "id": "integers",
+      "lean_fragment": "(hardin229537Count (t + 15) : ℤ) =",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06b7a60ff0bc7ab3a169b4263defde9483e59239",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the full integer recurrence for every width from fifteen onward and defines the count directly on finite arrays with open boundaries.",
+      "credit": "R. H. Hardin is credited on OEIS A229537, whose FORMULA labels the recurrence empirical. TrureTuring supplies the separately cited formal proof of the full recurrence.",
+      "motivation": "The recurrence computes the number of four-row strip colourings with one monochromatic bond from the preceding twelve counts. The row-major rule fixes the order in which colour labels are introduced.",
+      "statement": "For each integer $n\\ge 1$, consider $4\\times n$ arrays with entries in $\\{0,1,2\\}$. Use row indices $i=0,1,2,3$ and column indices $j=0,\\ldots,n-1$. Join $(i,j)$ to $(i,j+1)$, $(i,j)$ to $(i+1,j+1)$, and $(i+1,j)$ to $(i,j+1)$ whenever both sites lie in the array. Count each bond once. A bond is a defect if its endpoints have the same colour.\n\nLet $a(n)$ count arrays with exactly one defect that obey the following colour rule. When reading rows from top to bottom and each row from left to right, every occurrence of a colour $c$ must be preceded by an occurrence of each colour smaller than $c$.\n\nDoes the following recurrence hold for every integer $n\\ge 15$?\n\n$$\n\\begin{aligned}\na(n)={}&6a(n-1)+23a(n-2)-102a(n-3)\\\\\n &-288a(n-4)+250a(n-5)+787a(n-6)\\\\\n &-238a(n-7)-741a(n-8)+124a(n-9)\\\\\n &+196a(n-10)-16a(n-11)-16a(n-12).\n\\end{aligned}\n$$",
+      "title": "Hardin’s A229537 recurrence for four-row colourings with one defect"
+    },
+    "zh": {
+      "contribution": "形式化命题对长度从十五开始的每个四行条带陈述完整的整数递推，并直接用具有开放边界的有限数组定义计数。",
+      "credit": "OEIS A229537 条目署名为 R. H. Hardin，公式栏将这条递推标为经验公式。TrureTuring 给出了所引完整递推的形式证明。",
+      "motivation": "递推用前十二项计算四行条带上恰有一条同色边的规范着色数。按行读取的规则固定颜色标签首次出现的先后。",
+      "statement": "对每个整数 $n\\ge 1$，考虑元素取自 $\\{0,1,2\\}$ 的 $4\\times n$ 数组。行下标为 $i=0,1,2,3$，列下标为 $j=0,\\ldots,n-1$。只要两个端点都在数组内，就连接 $(i,j)$ 与 $(i,j+1)$、$(i,j)$ 与 $(i+1,j+1)$，以及 $(i+1,j)$ 与 $(i,j+1)$。每条边只计一次，两个端点同色的边称为缺陷。\n\n设 $a(n)$ 为恰有一个缺陷且满足以下颜色规则的数组数。按从上到下逐行、每行从左到右的顺序读数组时，每次读到颜色 $c$ 之前，每种小于 $c$ 的颜色都已出现过。\n\n下列递推对每个整数 $n\\ge 15$ 都成立吗？\n\n$$\n\\begin{aligned}\na(n)={}&6a(n-1)+23a(n-2)-102a(n-3)\\\\\n &-288a(n-4)+250a(n-5)+787a(n-6)\\\\\n &-238a(n-7)-741a(n-8)+124a(n-9)\\\\\n &+196a(n-10)-16a(n-11)-16a(n-12).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 A229537 四行单缺陷三着色递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122935-E220-hardin-a229537-four-row-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "There are no bonds at width one. At the first recurrence instance of width fifteen, the smallest included lagged width is three.",
+    "correspondence": {
+      "conclusion": "The natural count, interpreted over the integers, equals the full signed combination of the twelve preceding counts at every permitted width.",
+      "correspondence": "Each cross-column pair occurs once. The same original row-major ordering is used on both counts, and t plus fifteen gives exactly the indices in the source.",
+      "definitions": "The finite function space represents the open four-row strip. Adjacent columns carry the three bond types, and the lifted site order implements the stated colour normalization.",
+      "hypotheses": "Arrays take labels zero through two, have exactly one monochromatic specified bond and obey the row-major introduction rule. The recurrence begins at width fifteen.",
+      "reviewer": "site-review-I1ZLULYw027fRUvEtMUVdrkLCePXGTmKG-QsSX_6teU",
+      "scope": "This target covers the empirical recurrence for A229537. A229536 and A229640 are related source entries with separate array dimensions or budgets.",
+      "source_statement": "A229537 NAME and OFFSET define the canonical count. Its sole empirical FORMULA gives the twelve signed lags at every width strictly greater than fourteen."
+    },
+    "dependencies": "The frozen definitions use finite enumeration, row-major ranking and adjacent-column recursion. The cited upstream theorem has the matching literal count and all-index recurrence.",
+    "domains": "Fin 4 × Fin n is the ordered site set and Fin 3 the colour set. The recurrence quantifies over natural shifts and evaluates its equality in the integers.",
+    "nonvacuity": "The OEIS entry gives admissible arrays at width four and lists positive counts at widths used by the first recurrence instance.",
+    "preparer": "site-publication-06b7a60ff0bc7ab3a169b4263defde9483e59239",
+    "reviewer": "site-review-I1ZLULYw027fRUvEtMUVdrkLCePXGTmKG-QsSX_6teU",
+    "source_sha256": "4b72e1b91830897602ef79e88715d390612d988a3c0148b4487bf541d712f69c",
+    "target_digest": "ab1f2c18ba4a094c0f616e2cc77d284dd900e340ae27205a97c6448e29aa04f8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229537, FORMULA (%F), the “Empirical” recurrence for n > 14. The arrays and colour normalization are in NAME (%N), and the index starts at 1 in OFFSET (%O).",
+    "path": "README.md",
+    "prior_credit": "OEIS A229537 credits R. H. Hardin and labels the recurrence empirical. The TrureTuring project supplies a complete Lean proof in the cited result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "06b7a60ff0bc7ab3a169b4263defde9483e59239",
+    "sha256": "4b72e1b91830897602ef79e88715d390612d988a3c0148b4487bf541d712f69c"
+  },
+  "source_digest": "4b72e1b91830897602ef79e88715d390612d988a3c0148b4487bf541d712f69c",
+  "sources": {
+    "README.md": {
+      "sha256": "4b72e1b91830897602ef79e88715d390612d988a3c0148b4487bf541d712f69c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev Hardin229537Column (q k : ℕ) := Fin k → Fin q\n\n-- Each row-index pair describes a bond from the earlier column to the next.\ndef hardin229537Between : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.filter fun e => e.1.val ≤ e.2.val + 1 ∧ e.2.val ≤ e.1.val + 1\n\ndef hardin229537BondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : Hardin229537Column q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef hardin229537TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    Hardin229537Column q k → List (Hardin229537Column q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      hardin229537BondDefects V r t + hardin229537BondDefects H t t +\n        hardin229537TailDefects H V t ts\n\ndef hardin229537Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Hardin229537Column q k) → ℕ\n  | [] => 0\n  | r :: rs => hardin229537BondDefects H r r + hardin229537TailDefects H V r rs\n\n-- Every smaller colour must already have appeared.\ndef hardin229537Canonical {C : Type*} [LT C] {k : ℕ} (A : C → Fin k) : Prop :=\n  ∀ i b, b < A i → ∃ j, j < i ∧ A j = b\n\n-- Columns are swept left to right. The colour order uses the original row-major ranks.\ndef hardin229537Count (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin 4 × Fin n → Fin 3 =>\n    @hardin229537Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold hardin229537Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin 4 × Fin n → Fin 3 =>\n    hardin229537Defects ∅ hardin229537Between (List.ofFn fun j i => A (i, j)) = 1 ∧\n    (@hardin229537Canonical (Fin 4 × Fin n)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (hardin229537Count (t + 15) : ℤ) =\n      6 * hardin229537Count (t + 14) + 23 * hardin229537Count (t + 13) -\n      102 * hardin229537Count (t + 12) - 288 * hardin229537Count (t + 11) +\n      250 * hardin229537Count (t + 10) + 787 * hardin229537Count (t + 9) -\n      238 * hardin229537Count (t + 8) - 741 * hardin229537Count (t + 7) +\n      124 * hardin229537Count (t + 6) + 196 * hardin229537Count (t + 5) -\n      16 * hardin229537Count (t + 4) - 16 * hardin229537Count (t + 3)\n",
+    "state": "preparing",
+    "target_digest": "ab1f2c18ba4a094c0f616e2cc77d284dd900e340ae27205a97c6448e29aa04f8"
+  },
+  "target_id": "proposition"
+}
